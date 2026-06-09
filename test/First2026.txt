@@ -1,0 +1,41 @@
+
+First (LoopId) = {id}
+First (AuxId) = {, ;}
+First (LoopVarId) = {id}
+First (AuxVarId) = {, ;}
+First (LoopProced) = {Proced, (null)}
+FIRST(SelCompare) = {'==, <>, <, >, <=, >=}
+
+FIRST(Prop1) = { '{' }
+FIRST(Prop2) = {id}
+FIRST(Prop3) = {print}
+FIRST(Prop4) = {input}
+FIRST(Prop5) = {exec}
+FIRST(Prop6) = {if}
+FIRST(Prop7) = {while}
+FIRST(Prop8) = {for}
+
+FIRST(Factor) =	{(, id, num}
+FIRST(ParExp) = {(}
+FIRST(AuxTerm) = {*, /, £}
+FIRST(Término) = {(, id, num}
+FIRST(AuxExp) = {+, -, £}
+FIRST(Expresión) = {(, id, num}
+FIRST(SelSign) = {+, -}
+FIRST(SelSign2) = {*, /}
+FIRST(SelExp) = {->, <-}
+FIRST(SelPrint)= {id, num}
+FIRST(SelCompare) = {==, <>, <, >, <=, >=}
+FIRST(Condición) = {(, id, num}
+
+First (AuxProp) = {;, £}
+First (LoopProp) = {{, id, print, input, exec, if, while, for}
+First (Proposición) = {{, id, print, input, exec, if, while, for}
+
+
+First (BloqueSel) = {const, £}
+First (BloqueSel2) = {var, £}
+First (BloqueSel3) = {proced, £}
+First (Bloque) = {const, var, proced, {, id, print, input, exec, if, while, for}
+First (Programa) = {const, var, proced, {, id, print, input, exec, if, while, for}
+

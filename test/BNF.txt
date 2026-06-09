@@ -1,0 +1,65 @@
+BNF
+
+# Primero 
+<Programa> ::= <Bloque> .
+
+<LoopID> ::= id = num ; | id = num , <LoopID>
+
+<LoopVarID> ::= id , <LoopVarID> | id
+
+<LoopProced> ::= proced id ; <Bloque> ; <LoopProced> | ε
+
+<BloqueSel1> ::= const <LoopID> | ε
+
+<BloqueSel2> ::= var <LoopVarID> ; | ε
+
+<BloqueSel3> ::= <LoopProced> | ε
+
+<Bloque> ::= <BloqueSel1> <BloqueSel2> <BloqueSel3> <Proposición>
+
+
+
+# Segundo y tercero
+<Comparador> ::= == | != | < | > | <= | >=
+
+<Condicion> ::= <Expresion> <comparador> <Expresion>
+
+<LoopProp> ::= <Proposicion> ; <LoopProp> | <Proposicion>
+
+<Prop1> ::= begin <LoopProp> end
+
+<Prop2> ::= id = <Expresion>
+
+<SelPrint> ::= id | num
+
+<Prop3> ::= write <SelPrint>
+
+<Prop4> ::= read id
+
+<Prop5> ::= call id
+
+<Prop6> ::= if <Condicion> then <Proposicion>
+
+<Prop7> ::= while <Condicion> do <Proposicion>
+
+<SelExp> ::= to | down
+
+<Prop8> ::= for id = <Expresion> <SelExp> <Expresion> do <Proposicion>
+
+<Proposicion> ::= <Prop1> | <Prop2> | <Prop3> | <Prop4> | <Prop5> | <Prop6> | <Prop7> | <Prop8>
+
+
+# Restante
+<SelSign> ::= + | -
+
+<Expresion> ::= <Termino> | <Termino> <SelSign> <Expresion>
+
+<SelSign2> ::= * | /
+
+<Termino> ::= <Factor> | <Factor> <SelSign2> <Termino>
+
+<ParExp> ::= ( <Expresion> )
+
+<SelFact> ::= <ParExp> | id | num
+
+<Factor> ::= <SelFact>

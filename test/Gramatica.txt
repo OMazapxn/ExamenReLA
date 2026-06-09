@@ -1,0 +1,81 @@
+<Programa> -> <Bloque> .
+
+<LoopID> -> id=num;
+<LoopID> -> id=num,<LoopID>
+
+<LoopVarID> -> id,<LoopVarID>
+<LoopVarID> -> id;
+
+<LoopProced> -> proced id ;<Bloque>;<LoopProced>
+
+<BloqueSel> -> const<LoopID>
+<BloqueSel> -> £
+
+<BloqueSel2> -> var<LoopVarID>
+<BloqueSel2> -> £
+
+<BloqueSel3> -> <LoopProced>
+<BloqueSel3> -> £
+
+<Bloque> -> <BloqueSel><BloqueSel2><BloqueSel3><Proposición>
+
+<SelCompare> -> ==
+<SelCompare> -> <>
+<SelCompare> -> <
+<SelCompare> -> >
+<SelCompare> -> <=
+<SelCompare> -> >=
+
+<Condición> -> <Expresión><SelCompare><Expresión>
+
+<LoopProp> -> <Proposición>;<LoopProp>
+<LoopProp> -> <Proposición>
+
+<Prop1> -> {<LoopProp>}
+
+<Prop2> -> id=<Expresión>
+
+<SelPrint> -> id
+<SelPrint> -> num
+
+<Prop3> -> print<SelPrint>
+
+<Prop4> -> input id
+
+<Prop5> -> exec id
+
+<Prop6> -> if<Condición>:<Proposición>
+
+<Prop7> -> while<Condición>:<Proposición>
+
+<SelExp> -> ->
+<SelExp> -> <-
+
+<Prop8> -> for id = <Expresión><SelExp><Expresión>:<Proposición>
+
+<Proposición> -> <Prop1>
+<Proposición> -> <Prop2>
+<Proposición> -> <Prop3>
+<Proposición> -> <Prop4>
+<Proposición> -> <Prop5>
+<Proposición> -> <Prop6>
+<Proposición> -> <Prop7>
+<Proposición> -> <Prop8>
+
+<SelSign> -> +
+<SelSign> -> -
+
+<Expresión> -> <Término>
+<Expresión> -> <Término><SelSign><Expresión>
+
+<SelSign2> -> *
+<SelSign2> -> /
+
+<Término> -> <Factor>
+<Término> -> <Factor><SelSign2><Término>
+
+<ParExp> -> (<Expresión>)
+
+<Factor> -> <ParExp>
+<Factor> -> id
+<Factor> -> num
